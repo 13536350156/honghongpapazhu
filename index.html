@@ -122,6 +122,7 @@ section[id]{scroll-margin-top:74px}
 .hint-line i{width:14px;height:1px;background:rgba(169,139,84,.6)}
 .frame-wrap{position:relative}
 .longshot{height:760px;overflow-y:auto;overflow-x:hidden;background:#0D1411;border:1px solid var(--gold-soft);outline:1px solid var(--gold-faint);outline-offset:-8px}
+.longshot picture{display:block;width:100%}
 .longshot img{width:100%;height:auto;display:block}
 .longshot::-webkit-scrollbar{width:6px}
 .longshot::-webkit-scrollbar-track{background:rgba(255,255,255,.03)}
@@ -205,6 +206,13 @@ section[id]{scroll-margin-top:74px}
 .collapse-fab{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(10px);z-index:60;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border:1px solid rgba(169,139,84,.5);border-radius:999px;background:rgba(10,15,13,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#EDE7D6;font-family:var(--sans);font-size:11.5px;letter-spacing:.18em;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
 .collapse-fab.on{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
 .collapse-fab:hover{border-color:var(--gold);color:var(--gold)}
+
+/* 大屏（>1600px）作品图居中限宽：避免 1600 档图片被放大显示，换取更锐利的观感 */
+@media (min-width:1601px){
+  .frame-wrap{max-width:1600px;margin-left:auto;margin-right:auto}
+  .lvbar{max-width:1600px}
+  .sec:has(.frame-wrap) .wrap{max-width:1600px}
+}
 </style>
 </head>
 <body>
@@ -224,11 +232,17 @@ section[id]{scroll-margin-top:74px}
 
 <main>
 <section class="sheet cover">
-  <img src="assets/cover.webp" srcset="assets/s/cover.webp 820w, assets/cover.webp 1600w" sizes="100vw" alt="2026 ART · 朱润豪 个人作品展示 封面">
+  <picture>
+        <source type="image/avif" srcset="assets/av/cover.avif">
+        <img src="assets/cover.webp" srcset="assets/s/cover.webp 820w, assets/cover.webp 1600w" sizes="100vw" alt="2026 ART · 朱润豪 个人作品展示 封面">
+      </picture>
 </section>
 
 <section class="sheet" id="profile">
-  <img src="assets/about.webp" srcset="assets/s/about.webp 820w, assets/about.webp 1600w" sizes="100vw" alt="ABOUT ME · 朱润豪 个人资料、获奖与工作经历">
+  <picture>
+        <source type="image/avif" srcset="assets/av/about.avif">
+        <img src="assets/about.webp" srcset="assets/s/about.webp 820w, assets/about.webp 1600w" sizes="100vw" alt="ABOUT ME · 朱润豪 个人资料、获奖与工作经历">
+      </picture>
   <p class="sheet-note">个人页 · 文字较小，可放大阅读</p>
 </section>
 
@@ -239,7 +253,10 @@ section[id]{scroll-margin-top:74px}
   <div class="bleed">
     <div class="frame-wrap">
       <div class="longshot" id="lspdp">
+        <picture>
+        <source type="image/avif" srcset="assets/av/proj_dp.avif">
         <img loading="lazy" decoding="async" src="assets/proj_dp.webp" srcset="assets/s/proj_dp.webp 820w, assets/proj_dp.webp 1600w" sizes="100vw" alt="斗破苍穹 竖屏手游 UI 作品长图">
+      </picture>
       </div>
       <div class="mask" id="mkpdp"></div>
     </div>
@@ -257,7 +274,10 @@ section[id]{scroll-margin-top:74px}
   <div class="bleed">
     <div class="frame-wrap">
       <div class="longshot" id="lsply">
+        <picture>
+        <source type="image/avif" srcset="assets/av/proj_ly.avif">
         <img loading="lazy" decoding="async" src="assets/proj_ly.webp" srcset="assets/s/proj_ly.webp 820w, assets/proj_ly.webp 1600w" sizes="100vw" alt="灵妖劫 竖屏手游 UI 作品长图">
+      </picture>
       </div>
       <div class="mask" id="mkply"></div>
     </div>
@@ -276,7 +296,10 @@ section[id]{scroll-margin-top:74px}
   <div class="bleed">
     <div class="frame-wrap">
       <div class="longshot" id="ls1">
+        <picture>
+        <source type="image/avif" srcset="assets/av/proj_mao.avif">
         <img loading="lazy" decoding="async"  src="assets/proj_mao.webp" srcset="assets/s/proj_mao.webp 820w, assets/proj_mao.webp 1600w" sizes="100vw" alt="猫影江湖 竖屏手游 UI 作品长图">
+      </picture>
       </div>
       <div class="mask" id="mk1"></div>
     </div>
@@ -295,7 +318,10 @@ section[id]{scroll-margin-top:74px}
   <div class="bleed">
     <div class="frame-wrap">
       <div class="longshot" id="ls2">
+        <picture>
+        <source type="image/avif" srcset="assets/av/proj_tao.avif">
         <img loading="lazy" decoding="async" src="assets/proj_tao.webp" srcset="assets/s/proj_tao.webp 820w, assets/proj_tao.webp 1600w" sizes="100vw" alt="梦想桃源 竖屏手游 UI 作品长图">
+      </picture>
       </div>
       <div class="mask" id="mk2"></div>
     </div>
@@ -313,7 +339,10 @@ section[id]{scroll-margin-top:74px}
   <div class="bleed">
     <div class="frame-wrap">
       <div class="longshot" id="lsplw">
+        <picture>
+        <source type="image/avif" srcset="assets/av/proj_lf.avif">
         <img loading="lazy" decoding="async" src="assets/proj_lf.webp" srcset="assets/s/proj_lf.webp 820w, assets/proj_lf.webp 1600w" sizes="100vw" alt="猎风传说 竖屏手游 UI 作品长图">
+      </picture>
       </div>
       <div class="mask" id="mkplw"></div>
     </div>
@@ -332,7 +361,10 @@ section[id]{scroll-margin-top:74px}
   <div class="bleed">
     <div class="frame-wrap">
       <div class="longshot" id="lspxn">
+        <picture>
+        <source type="image/avif" srcset="assets/av/proj_xn.avif">
         <img loading="lazy" decoding="async" src="assets/proj_xn.webp" srcset="assets/s/proj_xn.webp 820w, assets/proj_xn.webp 1600w" sizes="100vw" alt="仙逆 竖屏手游 UI 作品长图">
+      </picture>
       </div>
       <div class="mask" id="mkpxn"></div>
     </div>
@@ -352,7 +384,10 @@ section[id]{scroll-margin-top:74px}
   <div class="bleed">
     <div class="frame-wrap">
       <div class="longshot" id="lsp3">
+        <picture>
+        <source type="image/avif" srcset="assets/av/proj_sw.avif">
         <img loading="lazy" decoding="async" src="assets/proj_sw.webp" srcset="assets/s/proj_sw.webp 820w, assets/proj_sw.webp 1600w" sizes="100vw" alt="神武 竖屏手游 UI 作品长图">
+      </picture>
       </div>
       <div class="mask" id="mkp3"></div>
     </div>
@@ -371,7 +406,10 @@ section[id]{scroll-margin-top:74px}
   <div class="bleed">
     <div class="frame-wrap">
       <div class="longshot" id="lsp4">
+        <picture>
+        <source type="image/avif" srcset="assets/av/proj_se.avif">
         <img loading="lazy" decoding="async" src="assets/proj_se.webp" srcset="assets/s/proj_se.webp 820w, assets/proj_se.webp 1600w" sizes="100vw" alt="释厄英雄 竖屏手游 UI 作品长图">
+      </picture>
       </div>
       <div class="mask" id="mkp4"></div>
     </div>
@@ -390,7 +428,10 @@ section[id]{scroll-margin-top:74px}
   <div class="bleed">
     <div class="frame-wrap">
       <div class="longshot" id="lsp6">
+        <picture>
+        <source type="image/avif" srcset="assets/av/proj_qh.avif">
         <img loading="lazy" decoding="async" src="assets/proj_qh.webp" srcset="assets/s/proj_qh.webp 820w, assets/proj_qh.webp 1600w" sizes="100vw" alt="枪火重生 卡通射击 UI 作品长图">
+      </picture>
       </div>
       <div class="mask" id="mkp6"></div>
     </div>
@@ -409,7 +450,10 @@ section[id]{scroll-margin-top:74px}
   <div class="bleed">
     <div class="frame-wrap">
       <div class="longshot" id="lsp7">
+        <picture>
+        <source type="image/avif" srcset="assets/av/proj_fy.avif">
         <img loading="lazy" decoding="async" src="assets/proj_fy.webp" srcset="assets/s/proj_fy.webp 820w, assets/proj_fy.webp 1600w" sizes="100vw" alt="飞羽青春 竖屏手游 UI 作品长图">
+      </picture>
       </div>
       <div class="mask" id="mkp7"></div>
     </div>
@@ -428,7 +472,10 @@ section[id]{scroll-margin-top:74px}
   <div class="bleed">
     <div class="frame-wrap">
       <div class="longshot" id="lsp5">
+        <picture>
+        <source type="image/avif" srcset="assets/av/proj_jz.avif">
         <img loading="lazy" decoding="async" src="assets/proj_jz.webp" srcset="assets/s/proj_jz.webp 820w, assets/proj_jz.webp 1600w" sizes="100vw" alt="九州劫 竖屏手游 UI 作品长图">
+      </picture>
       </div>
       <div class="mask" id="mkp5"></div>
     </div>
@@ -446,7 +493,10 @@ section[id]{scroll-margin-top:74px}
   <div class="bleed">
     <div class="frame-wrap">
       <div class="longshot" id="lspi">
+        <picture>
+        <source type="image/avif" srcset="assets/av/proj_icon.avif">
         <img loading="lazy" decoding="async" src="assets/proj_icon.webp" srcset="assets/s/proj_icon.webp 820w, assets/proj_icon.webp 1600w" sizes="100vw" alt="游戏图标 Q 版宠物与道具作品长图">
+      </picture>
       </div>
       <div class="mask" id="mkpi"></div>
     </div>
@@ -465,7 +515,10 @@ section[id]{scroll-margin-top:74px}
   <div class="bleed">
     <div class="frame-wrap">
       <div class="longshot" id="lsp8">
+        <picture>
+        <source type="image/avif" srcset="assets/av/proj_ro.avif">
         <img loading="lazy" decoding="async" src="assets/proj_ro.webp" srcset="assets/s/proj_ro.webp 820w, assets/proj_ro.webp 1600w" sizes="100vw" alt="角色设计 三阶原画与 3D 拼装角色">
+      </picture>
       </div>
       <div class="mask" id="mkp8"></div>
     </div>
@@ -483,7 +536,10 @@ section[id]{scroll-margin-top:74px}
   <div class="bleed">
     <div class="frame-wrap">
       <div class="longshot" id="lspo">
+        <picture>
+        <source type="image/avif" srcset="assets/av/proj_oth.avif">
         <img loading="lazy" decoding="async" src="assets/proj_oth.webp" srcset="assets/s/proj_oth.webp 820w, assets/proj_oth.webp 1600w" sizes="100vw" alt="平和押 文创设计 与 插画设计 作品长图">
+      </picture>
       </div>
       <div class="mask" id="mkpo"></div>
     </div>
